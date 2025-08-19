@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>KidsPro</title>
+  <link rel="stylesheet" href="ui/upgrade.css"> <!-- KIDS PRO UPGRADE -->
+</head>
+<body>
+  <header class="toolbar">
+    <h1 class="h1">KidsPro</h1>
+    <div class="actions">
+      <button id="btnStart" class="btn btn-primary">Start</button>
+      <button id="btnShop" class="btn btn-secondary" aria-controls="shopPanel" aria-expanded="false">Shop</button>
+      <button id="btnSettings" class="btn btn-secondary" aria-controls="settingsPanel" aria-expanded="false">Settings</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <!-- KIDS PRO UPGRADE: Circular Timer -->
+      <div class="timer-circle" aria-label="Round timer" role="timer">
+        <svg class="timer-ring" width="120" height="120" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="timer-ring__bg" cx="60" cy="60" r="54"></circle>
+          <circle class="timer-ring__fg" cx="60" cy="60" r="54"></circle>
+        </svg>
+        <div class="timer-center"><span id="timerLabel" class="timer-label">--</span></div>
+      </div>
+
+      <div id="playArea" class="play-area" tabindex="0">Tap to score!</div>
+    </section>
+  </main>
+
+  <!-- Shop Panel -->
+  <div id="shopPanel" class="popup hidden" role="dialog" aria-modal="true" aria-labelledby="shopTitle">
+    <h2 id="shopTitle" class="h2">Shop</h2>
+    <div class="shop-grid">
+      <div class="shop-card" tabindex="0">
+        <div class="shop-card__title">Speed Boost</div>
+        <div class="shop-card__desc">Run faster this round.</div>
+        <div class="shop-card__cta"><span class="price-badge">150</span><button class="btn btn-primary">Buy</button></div>
+      </div>
+      <div class="shop-card" tabindex="0">
+        <div class="shop-card__title">Double Points</div>
+        <div class="shop-card__desc">Score x2 this round.</div>
+        <div class="shop-card__cta"><span class="price-badge">200</span><button class="btn btn-primary">Buy</button></div>
+      </div>
+    </div>
+    <button id="btnShopClose" class="btn btn-ghost">Close</button>
+  </div>
+  <div id="shopOverlay" class="overlay hidden" aria-hidden="true"></div>
+
+  <!-- Settings Panel (duration) -->
+  <div id="settingsPanel" class="popup hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <h2 id="settingsTitle" class="h2">Settings</h2>
+    <div class="segmented">
+      <button class="btn btn-ghost duration-option" data-duration="30" aria-pressed="false">30s</button>
+      <button class="btn btn-ghost duration-option" data-duration="45" aria-pressed="false">45s</button>
+      <button class="btn btn-ghost duration-option" data-duration="60" aria-pressed="true">60s</button>
+    </div>
+    <div class="row">Round duration: <strong id="durationValue">60</strong> sec</div>
+    <button id="settingsClose" class="btn btn-ghost">Close</button>
+  </div>
+  <div id="settingsOverlay" class="overlay hidden" aria-hidden="true"></div>
+
+  <!-- Audio elements (kept minimal) -->
+  <audio id="music" loop></audio>
+  <audio id="sfxClick"></audio>
+
+  <!-- Scripts -->
+  <script type="module" src="ui/utils.js" defer></script> <!-- KIDS PRO UPGRADE -->
+  <script type="module" src="ui/settings.js" defer></script> <!-- KIDS PRO UPGRADE -->
+  <script type="module" src="ui/shop.js" defer></script> <!-- KIDS PRO UPGRADE -->
+  <script type="module" src="ui/game.js" defer></script> <!-- KIDS PRO UPGRADE -->
+</body>
+</html>

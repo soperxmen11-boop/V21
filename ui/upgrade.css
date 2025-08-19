@@ -1,0 +1,48 @@
+/* KIDS PRO UPGRADE */
+:root{ --space:12px; --radius:18px; --shadow:0 8px 24px rgba(0,0,0,.12); }
+*{ box-sizing:border-box }
+body{ margin:0; font-family:system-ui,Segoe UI,Inter,Roboto,Arial; background:#f7f9fc; color:#111827; }
+.hidden{ display:none!important }
+.toolbar{ display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px 12px; background:#fff; box-shadow:var(--shadow) }
+.actions{ display:flex; gap:8px; flex-wrap:wrap }
+.h1{ font-size:22px; font-weight:800 }
+.h2{ font-size:18px; font-weight:700 }
+.btn{ min-height:52px; padding:.8rem 1.1rem; border-radius:18px; border:0; font-weight:800; }
+.btn-primary{ background:linear-gradient(135deg,#7c4dff,#41d1ff); color:#fff }
+.btn-secondary{ background:linear-gradient(135deg,#22c1c3,#9affd0); color:#07343a }
+.btn-ghost{ background:#fff; border:2px solid #e5e7eb }
+.panel{ margin:12px; padding:12px; background:#fff; border-radius:18px; box-shadow:var(--shadow) }
+.play-area{ margin-top:10px; min-height:160px; display:grid; place-items:center;
+  background:linear-gradient(135deg,#fff,#f2f7ff); border:2px dashed #e5e7eb; border-radius:18px; font-weight:800; color:#6b7280 }
+
+/* Popup/overlay */
+.overlay{ position:fixed; inset:0; background:rgba(0,0,0,.45); opacity:0; pointer-events:none; transition:.25s; z-index:49 }
+.overlay:not(.hidden){ opacity:1; pointer-events:auto }
+.popup{ position:fixed; top:50%; left:50%; transform:translate(-50%,-50%) scale(.9); opacity:0; background:#fff;
+  border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,.18); padding:20px; width:min(90%,360px); z-index:50; text-align:center; transition:.25s }
+.popup:not(.hidden){ transform:translate(-50%,-50%) scale(1); opacity:1 }
+
+/* Shop */
+.shop-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding:6px }
+.shop-card{ background:linear-gradient(135deg,#fff,#f2f7ff); border:2px solid #eef2ff; border-radius:18px; padding:12px; box-shadow:0 6px 14px rgba(0,0,0,.08) }
+.shop-card__title{ font-weight:800 }
+.price-badge{ background:linear-gradient(135deg,#ffb703,#ffd166); color:#7c4700; font-weight:800; border-radius:999px; padding:6px 10px }
+
+/* KIDS PRO UPGRADE: Circular timer styles */
+.timer-circle{ position:relative; width:120px; height:120px; margin:10px auto; }
+.timer-ring{ transform: rotate(-90deg); width:120px; height:120px; }
+.timer-ring__bg{ fill:none; stroke:#e5e7eb; stroke-width:10; opacity:.65; }
+.timer-ring__fg{ fill:none; stroke:#4f46e5; stroke-width:10; stroke-linecap:round; stroke-dasharray:339.292; stroke-dashoffset:0; transition: stroke-dashoffset .2s linear; }
+.timer-center{ position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; }
+.timer-label{ font-weight:800; font-size:20px; color:#111827; }
+
+
+/* KIDS PRO UPGRADE: place timer to the LEFT of play area */
+.panel{ display:flex; gap:12px; align-items:center; }
+.play-area{ flex:1; }
+.timer-circle{ width:90px; height:90px; margin:0 8px 0 0; }
+
+/* optional color classes, JS may toggle these */
+.timer-ring__fg.ok{ stroke:#16a34a; }    /* green */
+.timer-ring__fg.warn{ stroke:#f59e0b; }  /* yellow */
+.timer-ring__fg.crit{ stroke:#ef4444; }  /* red */
